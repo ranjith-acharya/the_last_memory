@@ -6,11 +6,11 @@ Every picture is drawn by the graphics card through moderngl. Music and effects 
 
 | Command | Result |
 |---|---|
-| `make_film.bat prologue` | The full film in 1080p |
-| `make_film.bat prologue --height 720` | A faster, smaller film |
-| `make_film.bat prologue --height 1440 --quality 18` | A sharper, larger film |
-| `make_film.bat prologue --sound` | Only the soundtrack |
-| `make_film.bat prologue --stills pictures --only bridge` | Pictures from one shot |
+| `.\make_film.bat prologue` | The full film in 1080p |
+| `.\make_film.bat prologue --height 720` | A faster, smaller film |
+| `.\make_film.bat prologue --height 1440 --quality 18` | A sharper, larger film |
+| `.\make_film.bat prologue --sound` | Only the soundtrack |
+| `.\make_film.bat prologue --stills pictures --only bridge` | Pictures from one shot |
 
 ## Folders
 

@@ -17,8 +17,8 @@ On Windows, with Python 3.10 to 3.13 installed:
 
 ```
 cd cinematic
-setup.bat
-make_film.bat prologue
+.\setup.bat
+.\make_film.bat prologue
 ```
 
 `setup.bat` is needed only once and downloads about 350 MB of voice files. The film is saved to `cinematic/out/prologue.mp4`. See [cinematic/README.md](cinematic/README.md) for more.
