@@ -9,7 +9,7 @@ if not exist models\voices-v1.0.bin curl -fL -o models\voices-v1.0.bin %FROM%/vo
 if not exist models\kokoro-v1.0.onnx curl -fL -o models\kokoro-v1.0.onnx %FROM%/kokoro-v1.0.onnx || goto :failed
 echo.
 .venv\Scripts\python -c "import moderngl, sys; print('Graphics card in use:', moderngl.create_standalone_context().info['GL_RENDERER']); print('Python to set to High performance:', sys._base_executable)" || goto :failed
-echo Ready. Make the film with: make_film.bat prologue
+echo Ready. Make the film with: .\make_film.bat prologue
 exit /b 0
 :failed
 echo Setup stopped because the step above failed.
