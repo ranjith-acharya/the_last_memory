@@ -14,7 +14,7 @@ The owner moved from an Intel laptop to one with an NVIDIA RTX 3050 (4 GB). Do t
 | 5 | `.\setup_blender.bat` | Ends with "Ready" |
 | 6 | `.\make_film.bat prologue --height 720` | `out/prologue.mp4`, 2 min 27 s, with sound |
 | 7 | `.\make_voices.bat prologue --only edge_4` | `films/prologue/voices/edge_4.wav`. If the 4 GB card runs out of memory, set `device = "cpu"` in `sound_tools/actors.py` |
-| 8 | `.\make_bridge_3d.bat --frames 330` | `out/bridge3d/0330.jpg`, matching `previews/bridge3d_edge.jpg` |
+| 8 | `.\make_bridge_3d.bat --frames 330` | `out/bridge3d/0330.jpg`, showing Daro holding Imri at the cliff edge |
 
 Long renders and voice jobs should run in the background. When all steps pass, continue with "Next steps" below. If Git has no name or email set on this laptop, ask the owner which to use before committing.
 
