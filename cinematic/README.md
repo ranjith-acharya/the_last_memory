@@ -12,6 +12,16 @@ Every picture is drawn by the graphics card through moderngl. Music and effects 
 | `.\make_film.bat prologue --sound` | Only the soundtrack |
 | `.\make_film.bat prologue --stills pictures --only bridge` | Pictures from one shot |
 
+## Setup
+
+| Script | What it adds | Needed for |
+|---|---|---|
+| `.\setup.bat` | Drawing, music and basic voices | Everything |
+| `.\setup_voices.bat` | Chatterbox, which can laugh, gasp and cry | Acted dialogue |
+| `.\setup_blender.bat` | Portable Blender 4.5 | 3D scenes |
+
+Then use `.\make_voices.bat prologue` for the acted lines, and `.\make_bridge_3d.bat --height 1080` for the 3D bridge scene.
+
 ## Folders
 
 ```
@@ -19,12 +29,15 @@ cinematic/
   make.py             starts everything
   engine/             shared drawing tools, body poses and video export
   sound_tools/        shared instruments, effects, mixing and voices
+  three_d/            Blender scenes
+  previews/           small copies of finished films
   films/
     prologue/
       story.py        shot order, timing, lines and movement
       shaders.py      the picture for each shot
       score.py        voices, music and effects
-  models/             downloaded voice files (not in Git)
+      dialogue.py     the longer script with acting notes (not used by the film yet)
+  models/, tools/     downloaded voice files and Blender (not in Git)
   out/                finished films (not in Git)
 ```
 

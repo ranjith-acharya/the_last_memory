@@ -232,7 +232,8 @@ def cliff(name, x0, x1, mat, edge):
         else:
             p += n
             if abs(v.co.x * 2 - (-1 if edge == x0 else 1)) < .01:      # lean the wall back under the edge
-                p.x += (.35 + .10 * -p.z * .4) * (1 if edge == x0 else -1) * min(-p.z / 3, 1)
+                back = .10 + .16 * min(-p.z, 5)
+                p.x = max(p.x, edge + back) if edge == x0 else min(p.x, edge - back)
         v.co = p
     bmesh.ops.triangulate(bm, faces=bm.faces)
     return link(bm, name, mat)
@@ -448,7 +449,7 @@ def smooth(a, b, x):
 def act(t):
     """Poses for both brothers at time t: (pose, facing, grip depths, look target) for each."""
     xa, xb = -18.4 + 3.45 * t, -20.6 + 3.22 * t
-    grip = np.array([-.24, -.30 - .03 * smooth(12, 20, t)])
+    grip = np.array([-.23, -.10 - .02 * smooth(12, 20, t)])
     ground = lambda x: deck(x) if -SPAN < x < 0 else .02
     a = poses.run(xa, ground(xa), DARO, 1, t * 9.3, .95)
     b = poses.run(xb, ground(xb), IMRI, 1, t * 9.1 + 1, .95)
@@ -467,7 +468,7 @@ def act(t):
         leap = poses.pose(hip, IMRI, 1, lean=.45, legs=((.9, .1), (-.6, -1.1)), arms=((1.9, 2.2), (2.2, 2.5)), coat=-1.0)
         b = poses.mix(leap, hang, (e - .42) / .30)
         turn = poses.pose((1.5, 0), DARO, -1, lean=.55, ground=.02, legs=((.8, .2), (-.5, -1.1)), arms=((1.2, 1.6), (1.0, 1.4)))
-        flat = poses.prone((.93, .155), grip, DARO, .02 * math.sin(t * 2.1))
+        flat = poses.prone((.79, .165), grip, DARO, .02 * math.sin(t * 2.1))
         ahead = poses.run(min(xa, 2.2), .02, DARO, 1, BREAK * 9.3 + e * 4, .5)
         a = poses.mix(poses.mix(ahead, turn, e / .30), flat, (e - .25) / .40)
         fa = 1 if e < .15 else -1
@@ -551,6 +552,8 @@ def main():
     for f in range(1, frames + 1):
         for person, (J, face, grip, look) in zip((daro, imri), act(f / FPS)):
             person.key(f, J, face, f / FPS, look, grip)
+    for person in (daro, imri):            # the stiff scarf tail only looks right while they run
+        visible(person.tail, 0, BREAK)
     camera(frames)
     for act_ in D.actions:                 # steady movement between keys
         for curve in act_.fcurves:
