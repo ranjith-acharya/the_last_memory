@@ -2,6 +2,8 @@
 
 A story-driven adventure about two brothers, a town that is losing its memory, and what we leave behind.
 
+**New computer?** Follow [START_HERE.md](START_HERE.md).
+
 ## What is here
 
 | Folder | Contents |

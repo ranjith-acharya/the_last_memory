@@ -2,6 +2,22 @@
 
 Read this first. It carries over the decisions made on the first laptop. Written on 28 December 2026.
 
+## First session on a new laptop
+The owner moved from an Intel laptop to one with an NVIDIA RTX 3050 (4 GB). Do these in order, check each result, and tell the owner in plain words what worked. If a step fails, fix the script itself and commit the fix, so that the next setup works.
+
+| Step | Run in `cinematic/` | Expect |
+|---|---|---|
+| 1 | `git branch --show-current` | `film/prologue-dialogue` |
+| 2 | `python --version` | 3.10 to 3.13. 3.12 is the tested version |
+| 3 | `.\setup.bat` | Ends with "Ready" and names the graphics card. If it is Intel, see "Laptops with two graphics cards" in `cinematic/README.md` |
+| 4 | `.\setup_voices.bat` | "NVIDIA card ready for voices: True". **Never tested on NVIDIA**, so expect possible trouble here |
+| 5 | `.\setup_blender.bat` | Ends with "Ready" |
+| 6 | `.\make_film.bat prologue --height 720` | `out/prologue.mp4`, 2 min 27 s, with sound |
+| 7 | `.\make_voices.bat prologue --only edge_4` | `films/prologue/voices/edge_4.wav`. If the 4 GB card runs out of memory, set `device = "cpu"` in `sound_tools/actors.py` |
+| 8 | `.\make_bridge_3d.bat --frames 330` | `out/bridge3d/0330.jpg`, matching `previews/bridge3d_edge.jpg` |
+
+Long renders and voice jobs should run in the background. When all steps pass, continue with "Next steps" below. If Git has no name or email set on this laptop, ask the owner which to use before committing.
+
 ## The project
 An original, story-driven adventure game. The owner wants to see the whole story as films first, chapter by chapter, and then build the game with choices. Quality matters more than speed. There is no deadline.
 
@@ -22,6 +38,8 @@ An original, story-driven adventure game. The owner wants to see the whole story
 - Films have spoken lines, subtitles, and one lullaby theme that returns in different forms.
 - Low-poly 3D in Blender is being tested as the new look, because its characters could be reused in Godot.
 
+- Branches: `master` for polished versions only, `dev` for finished work, and `film/...`, `game/...`, `fix/...` for each piece of work. Start from `dev`, merge back into `dev`, then delete the branch.
+
 ## Still open
 - Is low-poly 3D the final look for the films and the game? Waiting for the owner to see the full bridge scene.
 - Does Chapter 1 give away the twist too early, when Daro's scar matches the cut rope?
@@ -35,7 +53,7 @@ Branch `film/prologue-dialogue`, not merged yet.
 3. **3D bridge.** `three_d/bridge.py` was checked with single pictures only. The full 480 frames have not been rendered, and it has no sound yet.
 
 ### Next steps
-1. Run the setup scripts, then `make_voices.bat prologue`.
+1. Finish the setup table above, then run `make_voices.bat prologue` for all the lines.
 2. Connect `dialogue.py` to the film: start each line when the previous one ends plus its `pause`, take the length of each shot from its lines, and tie body movement to line names instead of fixed seconds. `story.py` and `score.py` both need this.
 3. Add wordless sounds under the lines: breathing while running, effort at the edge, shaking breath. Daro's last shout, `fall_1`, should be cut off by the bell.
 4. Render the 3D bridge, add its sound, and show the owner both styles side by side.
