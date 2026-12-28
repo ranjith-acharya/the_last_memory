@@ -6,6 +6,7 @@ A story-driven adventure about two brothers, a town that is losing its memory, a
 
 | Folder | Contents |
 |---|---|
+| `docs/` | The full story, and the script for the prologue and Chapter 1. **Contains every spoiler** |
 | `cinematic/` | Python code that makes the story as short films, chapter by chapter |
 | `game/` | The Godot game. It will be added when game development starts |
 
