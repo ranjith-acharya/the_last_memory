@@ -3,7 +3,7 @@
 Edit SHOTS to change timing or lines. The pictures, captions, voices and music all follow it.
 """
 import numpy as np
-from engine.poses import mix, pose, run
+from engine.poses import hanging, mix, pose, prone, run
 
 FPS = 24
 TITLE = "THE LAST MEMORY"
@@ -151,26 +151,6 @@ def bridge(t):
         a = mix(mix(a, turn, e / 0.22), flat, (e - 0.20) / 0.38)
         fa = -1.0
     return a, b, (s1, s2, fa, 1), (e if e > 0 else -1.0)
-
-
-def prone(hip, grip, s, strain=0.0):
-    hip = np.asarray(hip, float)
-    return pose(hip, s, -1, lean=1.50 + strain, legs=((-1.50, -1.62), (-1.62, -1.45)), nod=0.05, coat=-1.55,
-                hands=(grip, grip + np.array([0.055, 0.075]) * s), bend=1)
-
-
-def hanging(grip, s, t):
-    sway = 0.10 * np.sin(t * 1.6)
-    neck = np.asarray(grip, float) + s * np.array([-0.055 + 0.1 * sway, -0.285])
-    lean = 0.05 + sway * 0.4
-    hip = neck - TORSO_S * s * np.array([np.sin(lean), np.cos(lean)])
-    kick = 0.22 * np.sin(t * 3.1)
-    J = pose(hip, s, 1, lean=lean, legs=((0.30 + kick, -0.20 + kick), (-0.05 - kick, -0.55 - kick)),
-             arms=((0, 0), (0.55 + 0.2 * np.sin(t * 2.3), 1.0)), nod=-0.12, coat=-0.1 + sway, hands=(grip, None), bend=1)
-    return J
-
-
-TORSO_S = 0.33
 
 
 def edge(t):

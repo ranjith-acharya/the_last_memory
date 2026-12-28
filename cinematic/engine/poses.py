@@ -74,3 +74,20 @@ def mix(a, b, k):
     k = float(np.clip(k, 0, 1))
     k = k * k * (3 - 2 * k)
     return a * (1 - k) + b * k
+
+
+def prone(hip, grip, s, strain=0.0):
+    hip = np.asarray(hip, float)
+    return pose(hip, s, -1, lean=1.50 + strain, legs=((-1.50, -1.62), (-1.62, -1.45)), nod=0.05, coat=-1.55,
+                hands=(grip, grip + np.array([0.055, 0.075]) * s), bend=1)
+
+
+def hanging(grip, s, t):
+    sway = 0.10 * np.sin(t * 1.6)
+    neck = np.asarray(grip, float) + s * np.array([-0.055 + 0.1 * sway, -0.285])
+    lean = 0.05 + sway * 0.4
+    hip = neck - TORSO * s * np.array([np.sin(lean), np.cos(lean)])
+    kick = 0.22 * np.sin(t * 3.1)
+    J = pose(hip, s, 1, lean=lean, legs=((0.30 + kick, -0.20 + kick), (-0.05 - kick, -0.55 - kick)),
+             arms=((0, 0), (0.55 + 0.2 * np.sin(t * 2.3), 1.0)), nod=-0.12, coat=-0.1 + sway, hands=(grip, None), bend=1)
+    return J

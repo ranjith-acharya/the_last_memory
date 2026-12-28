@@ -16,3 +16,7 @@ export_presets.cfg
 Thumbs.db
 .DS_Store
 .vscode/
+
+# Tools downloaded by the setup scripts
+.venv_voice/
+cinematic/tools/
